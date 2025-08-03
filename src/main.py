@@ -3,9 +3,8 @@ from bs4 import BeautifulSoup
 
 from src import settings
 from src.auth import login_phpmyadmin
+from src.fetch import fetch_users
 
-# Settings
-db_url = f'index.php?route=/sql&server=1&db={settings.DB_NAME}&table={settings.TABLE_NAME}'
 
 session = requests.Session()
 
@@ -13,19 +12,11 @@ if not login_phpmyadmin(session):
     print('Ошибка авторизации')
     exit()
 
-# Получаем страницу с пользователями
-db_page = session.get(settings.BASE_URL + db_url)
-soup = BeautifulSoup(db_page.text, 'html.parser')
-# Сохраняем данные таблицы
-table = soup.find('table', class_='table_results')
-
-if not table:
-    print('Не удалось найти данные таблицы')
-    exit()
+users_page = fetch_users(session)
 
 # Достаем из таблицы нужные данные
-thead = table.find('thead')
-tbody = table.find('tbody')
+thead = users_page.find('thead')
+tbody = users_page.find('tbody')
 users = []
 
 ths = thead.find_all('th')

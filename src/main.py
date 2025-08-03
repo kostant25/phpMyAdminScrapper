@@ -35,14 +35,17 @@ if 'Home' in response.text:
 else:
     print('== Авторизация не удалася ==')
 
+# Получаем страницу с пользователями
 db_page = session.get(base_url + db_url)
 soup = BeautifulSoup(db_page.text, 'html.parser')
+# Сохраняем данные таблицы
 table = soup.find('table', class_='table_results')
 
 if not table:
     print('Не удалось найти данные таблицы')
     exit()
 
+# Достаем из таблицы нужные данные
 thead = table.find('thead')
 tbody = table.find('tbody')
 users = []
@@ -56,6 +59,9 @@ for row in tbody.find_all('tr'):
     if len(data_tds) == len(header):
         users.append(dict(zip(header, data_tds)))
 
-print(users)
+# Выводим данные в консоль
+print(f'| id  | Имя{' ' * 27}|')
+for user in users:
+    print(f'| {user['id']}{' ' * (4 - len(user['id']))}| {user['name1']}{' ' * (30 - len(user['name1']))}|')
 
 

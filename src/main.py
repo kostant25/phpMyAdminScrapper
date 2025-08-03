@@ -1,31 +1,30 @@
 import requests
 from bs4 import BeautifulSoup
 
+from src import settings
+
 # Settings
-base_url = 'http://185.244.219.162/phpmyadmin/'
-username = 'test'
-password = 'JHFBdsyf2eg8*'
-db_url = 'index.php?route=/sql&server=1&db=testDB&table=users'
+db_url = f'index.php?route=/sql&server=1&db={settings.DB_NAME}&table={settings.TABLE_NAME}'
 
 session = requests.Session()
 
 # Получаем страницу авторизации
-login_page = session.get(base_url)
+login_page = session.get(settings.BASE_URL)
 soup = BeautifulSoup(login_page.text, 'html.parser')
 
 # Получаем скрытые поля
 inputs = soup.find_all('input', {'type': 'hidden'})
 form_data = {inp.get('name'): inp.get('value') for inp in inputs if inp.get('name')}
 # Добавляем логин и пароль в форму входа
-form_data['pma_username'] = username
-form_data['pma_password'] = password
+form_data['pma_username'] = settings.USERNAME
+form_data['pma_password'] = settings.PASSWORD
 
 # Получаем путь для запроса авторизации
 login_action = soup.find('form').get('action')
 if login_action.startswith('/'):
-    login_url = base_url.rstrip('/') + login_action
+    login_url = settings.BASE_URL.rstrip('/') + login_action
 else:
-    login_url = base_url + login_action
+    login_url = settings.BASE_URL + login_action
 
 # Отправляем post-запрос для авторизации
 response = session.post(login_url, data=form_data)
@@ -36,7 +35,7 @@ else:
     print('== Авторизация не удалася ==')
 
 # Получаем страницу с пользователями
-db_page = session.get(base_url + db_url)
+db_page = session.get(settings.BASE_URL + db_url)
 soup = BeautifulSoup(db_page.text, 'html.parser')
 # Сохраняем данные таблицы
 table = soup.find('table', class_='table_results')

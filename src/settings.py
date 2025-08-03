@@ -1,0 +1,5 @@
+BASE_URL = 'http://185.244.219.162/phpmyadmin/'
+USERNAME = 'test'
+PASSWORD = 'JHFBdsyf2eg8*'
+DB_NAME = 'testDB'
+TABLE_NAME = 'users'

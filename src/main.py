@@ -1,20 +1,19 @@
 import requests
-from bs4 import BeautifulSoup
 
-from src import settings
 from src.auth import login_phpmyadmin
 from src.fetch import fetch_users
 from src.parser import parse_users
 from src.utils import print_users
 
-session = requests.Session()
 
-if not login_phpmyadmin(session):
-    print('Ошибка авторизации')
-    exit()
+def main():
+    with requests.Session() as session:
+        if not login_phpmyadmin(session):
+            print('Ошибка авторизации')
+            exit()
+        users_page = fetch_users(session)
+        users = parse_users(users_page)
+        print_users(users)
 
-users_page = fetch_users(session)
-users = parse_users(users_page)
-print_users(users)
-
-
+if __name__ == '__main__':
+    main()

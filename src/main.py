@@ -10,7 +10,7 @@ def main():
     with requests.Session() as session:
         if not login_phpmyadmin(session):
             print('Ошибка авторизации')
-            exit()
+            return
         users_page = fetch_users(session)
         users = parse_users(users_page)
         print_users(users)

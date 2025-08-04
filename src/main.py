@@ -3,7 +3,7 @@ import requests
 from src.auth import login_phpmyadmin
 from src.fetch import fetch_users
 from src.parser import parse_users
-from src.utils import print_users
+from src.utils import print_users, save_data, save_variant
 
 
 def main():
@@ -14,6 +14,7 @@ def main():
         users_page = fetch_users(session)
         users = parse_users(users_page)
         print_users(users)
+        save_data(users, save_variant())
 
 if __name__ == '__main__':
     main()

@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 
-from src import settings
+from src.scrapper import settings
 
 
 def login_phpmyadmin(session):

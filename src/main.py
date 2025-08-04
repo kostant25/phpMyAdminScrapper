@@ -1,9 +1,9 @@
 import requests
 
-from src.auth import login_phpmyadmin
-from src.fetch import fetch_users
-from src.parser import parse_users
-from src.utils import print_users, save_data, save_variant
+from src.scrapper.auth import login_phpmyadmin
+from src.scrapper.fetch import fetch_users
+from src.scrapper.parser import parse_users
+from src.scrapper.utils import print_users, save_data, save_variant
 
 
 def main():
